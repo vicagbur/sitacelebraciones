@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sita Celebraciones — Tarjetas de Agradecimiento (A4 · 10 uds · 85×55mm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #EDE7DD;
+      color: #1D1A18;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 40px;
+    }
+
+    /* Barra de ayuda solo visible en pantalla */
+    .print-toolbar {
+      width: 210mm;
+      background: #1D1A18;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(29, 26, 24, 0.22);
+    }
+    .print-toolbar h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+    .print-toolbar p {
+      font-size: 0.76rem;
+      color: #D6CFC7;
+    }
+    .btn-print {
+      background: linear-gradient(135deg, #03B282, #FE6F61);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-print:hover { opacity: 0.92; }
+
+    /* Folio A4 exacto */
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #FFFFFF;
+      padding: 11mm 16mm;
+      box-shadow: 0 12px 40px rgba(29, 26, 24, 0.14);
+      display: grid;
+      grid-template-columns: repeat(2, 85mm);
+      grid-template-rows: repeat(5, 55mm);
+      justify-content: space-between;
+      align-content: space-between;
+    }
+
+    /* Tarjeta individual estándar 85 × 55 mm */
+    .card {
+      width: 85mm;
+      height: 55mm;
+      background: #FCF8F2;
+      border: 0.35mm dashed #D4C8B8;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 24.5mm;
+      gap: 2.6mm;
+      padding: 3.6mm 3.6mm 2.8mm 4.2mm;
+    }
+
+    /* Banda superior degradado oficial Sita Celebraciones */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.2mm;
+      background: linear-gradient(90deg, #03B282 0%, #FE6F61 100%);
+    }
+
+    /* Micro-trama artesanal suave */
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 2.2mm 0 0 0;
+      background-image:
+        radial-gradient(rgba(3, 178, 130, 0.09) 0.35mm, transparent 0.35mm),
+        radial-gradient(circle at 92% 14%, rgba(254, 111, 97, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 8% 88%, rgba(3, 178, 130, 0.12) 0%, transparent 45%);
+      background-size: 4.2mm 4.2mm, 100% 100%, 100% 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-left, .card-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-brand {
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+      margin-top: 0.2mm;
+      margin-bottom: 1.3mm;
+    }
+    .card-brand img {
+      width: 7mm;
+      height: 7mm;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .card-brand-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 9.8pt;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #1D1A18;
+    }
+    .card-brand-name span {
+      color: #FE6F61;
+    }
+
+    .card-thanks {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 9.8pt;
+      font-weight: 500;
+      color: #1D1A18;
+      line-height: 1.12;
+      margin-bottom: 1.3mm;
+    }
+
+    .card-copy {
+      font-size: 6.2pt;
+      color: #5C544E;
+      line-height: 1.35;
+      margin-bottom: 1.8mm;
+    }
+    .card-copy strong {
+      color: #1D1A18;
+      font-weight: 600;
+    }
+
+    .card-promo-pill {
+      background: #FFF1EE;
+      border: 0.3mm solid rgba(254, 111, 97, 0.38);
+      border-radius: 1.8mm;
+      padding: 1.2mm 1.8mm;
+      font-size: 5.9pt;
+      font-weight: 600;
+      color: #B83D32;
+      line-height: 1.28;
+      margin-bottom: auto;
+    }
+
+    .card-contact {
+      margin-top: 1.4mm;
+      padding-top: 1.2mm;
+      border-top: 0.25mm solid rgba(29, 26, 24, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45mm;
+      font-size: 5.8pt;
+      font-weight: 600;
+      color: #3D3631;
+    }
+    .card-contact .sintra-line {
+      font-size: 5.3pt;
+      font-weight: 500;
+      color: #6B625B;
+    }
+
+    .card-right {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 0.8mm;
+    }
+    .qr-box {
+      background: #FFFFFF;
+      border: 0.35mm solid rgba(29, 26, 24, 0.16);
+      border-radius: 2.2mm;
+      padding: 1.3mm;
+      width: 23.5mm;
+      height: 23.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1mm 3mm rgba(29, 26, 24, 0.06);
+    }
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .qr-cta {
+      margin-top: 1.6mm;
+      font-size: 5.5pt;
+      font-weight: 700;
+      color: #1D1A18;
+      letter-spacing: 0.04em;
+    }
+    .qr-url {
+      font-size: 5.7pt;
+      font-weight: 700;
+      color: #FE6F61;
+      margin-top: 0.35mm;
+    }
+    .qr-badge {
+      margin-top: 1.5mm;
+      background: #E8F8F2;
+      border: 0.25mm solid rgba(3, 178, 130, 0.35);
+      color: #027A59;
+      border-radius: 999px;
+      padding: 0.65mm 1.8mm;
+      font-size: 5.3pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .print-toolbar {
+        display: none !important;
+      }
+      .a4-sheet {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-toolbar">
+    <div>
+      <h1>Plantilla A4 — 10 Tarjetas Sita Celebraciones (85 × 55 mm)</h1>
+      <p>Imprime a escala <strong>100%</strong> en cartulina (250–300 g). El QR apunta a <code>sitacelebraciones.es/?ref=tarjeta</code>.</p>
+    </div>
+    <button class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+
+  <div class="a4-sheet" id="sheet"></div>
+
+  <script>
+    const cardHTML = `
+      <div class="card">
+        <div class="card-left">
+          <div class="card-brand">
+            <img src="../assets/img/logo-sita.png" alt="Sita Celebraciones">
+            <div class="card-brand-name">Sita <span>Celebraciones</span></div>
+          </div>
+          <div class="card-thanks">¡Gracias por celebrar con nosotros!</div>
+          <div class="card-copy">
+            <strong>Detalles hechos a mano 100% a medida.</strong><br>
+            Cumpleaños, bodas, comuniones, bautizos y profes.
+          </div>
+          <div class="card-promo-pill">
+            Configura tu próximo pack en 1 min · <strong>-10% en más de 20 uds</strong>
+          </div>
+          <div class="card-contact">
+            <span>WhatsApp: 681 015 983 · @sita.celebraciones</span>
+            <span class="sintra-line">Los regalos personalizados de Espacio Sintra</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="qr-box">
+            <img src="qr_tarjeta.svg" alt="QR Sita Celebraciones">
+          </div>
+          <div class="qr-cta">ESCANEA Y CONFIGURA</div>
+          <div class="qr-url">sitacelebraciones.es</div>
+          <div class="qr-badge">Hecho a mano</div>
+        </div>
+      </div>
+    `;
+    document.getElementById("sheet").innerHTML = cardHTML.repeat(10);
+  </script>
+</body>
+</html>
